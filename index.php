@@ -1,0 +1,28 @@
+<?php
+// index.php - ÇáãæÌå ÇáÑÆíÓí
+session_start();
+require_once __DIR__ . '/config/database.php';
+
+// ÇáÊÍÞÞ ÅÐÇ ßÇä ÇáãÓÊÎÏã ãÓÌáÇð ááÏÎæá
+if (isset($_SESSION['user_id']) && isset($_SESSION['role'])) {
+    // ÇáÊæÌíå ÍÓÈ ÇáÕáÇÍíÉ
+    switch ($_SESSION['role']) {
+        case 'admin':
+            header("Location: dashboard_admin.php");
+            break;
+        case 'support':
+            header("Location: dashboard_support.php");
+            break;
+        case 'field':
+            header("Location: dashboard_engineer.php");
+            break;
+        default:
+            // ÏæÑ ÛíÑ ãÚÑæÝ¡ ÊæÌíå áÕÝÍÉ ÚÇãÉ Ãæ ÊÓÌíá ÇáÎÑæÌ
+            header("Location: login.php");
+    }
+} else {
+    // ÛíÑ ãÓÌá ÏÎæá
+    header("Location: login.php");
+}
+exit;
+?>
